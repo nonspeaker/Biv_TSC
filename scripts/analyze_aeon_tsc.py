@@ -5,13 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 DEFAULT_DATA = Path("data/nominal/100ppc/noise_00pct.npz")
-DEFAULT_CACHE_ROOT = Path("outputs/cache")
-os.environ.setdefault("MPLCONFIGDIR", str(DEFAULT_CACHE_ROOT / "matplotlib"))
-os.environ.setdefault("NUMBA_CACHE_DIR", str(DEFAULT_CACHE_ROOT / "numba"))
 
 try:
     import matplotlib.pyplot as plt
