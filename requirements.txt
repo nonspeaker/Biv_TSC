@@ -1,0 +1,5 @@
+aeon
+matplotlib
+numpy
+pandas
+scikit-learn
