@@ -1,0 +1,2 @@
+n_kernels: 1000
+max_dilations_per_kernel: 32

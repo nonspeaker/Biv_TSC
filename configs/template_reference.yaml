@@ -1,0 +1,43 @@
+# 参数字典参考，不作为默认运行配置直接使用。
+runtime:
+  seed: 42
+  n_jobs: -1
+
+data:
+  path: data/all_operating/100ppc/noise_20pct.npz
+  data_dir: data
+  pattern: "**/*.npz"
+  target: class4_label_id
+  channel_mode: bivariate  # bivariate | vo | il
+
+evaluation:
+  resampling: holdout       # holdout | kfold | leave_one_group_out
+  splitter:
+    type: stratified        # random | stratified | group | within_group_stratified
+    train_ratio: 0.7
+    val_ratio: null
+    n_splits: 5
+    shuffle: true
+    group_key: null
+
+preprocess:
+  # 阶段 1：滤波。可选值预留：none | sg | gaussian | median | custom list
+  filter_pipeline: none
+  # 阶段 2：标准化。可选值预留：none | znorm | minmax | robust
+  normalize: znorm
+
+augment:
+  pipeline: none
+  copies: 1
+  jitter_sigma: 0.01
+  scaling_sigma: 0.1
+
+# backend/model 不放在 default.yaml；由 CLI 显式指定：
+# --backend aeon|torch --model <tag|all>
+# 模型参数放在 configs/aeon_models/<tag>.yaml 或 configs/dl_models/<tag>.yaml，例如：
+# n_kernels: 1000
+# max_dilations_per_kernel: 32
+
+io:
+  output_root: experiments/runs
+  save_csv: ""

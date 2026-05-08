@@ -1,0 +1,6 @@
+n_classifiers: 1
+n_filters: 32
+depth: 6
+n_epochs: 200
+batch_size: 64
+verbose: false

@@ -1,0 +1,4 @@
+n_epochs: 200
+batch_size: 16
+n_units: 500
+verbose: false

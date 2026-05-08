@@ -1,0 +1,3 @@
+n_kernels: 8
+n_groups: 64
+class_weight: null

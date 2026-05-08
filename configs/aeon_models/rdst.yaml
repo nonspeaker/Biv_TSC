@@ -1,0 +1,9 @@
+max_shapelets: 10000
+shapelet_lengths: null
+proba_normalization: 0.8
+threshold_percentiles: null
+alpha_similarity: 0.5
+use_prime_dilations: false
+estimator: null
+save_transformed_data: false
+class_weight: null

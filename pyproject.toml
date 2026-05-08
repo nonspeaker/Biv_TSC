@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biv-tsc"
+version = "0.1.0"
+description = "Bivariate time-series classification experiments."
+requires-python = ">=3.10"
+dependencies = [
+  "aeon",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+dl = ["torch"]
+aeon = ["tensorflow", "statsmodels", "tsfresh"]
+tune = ["optuna"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

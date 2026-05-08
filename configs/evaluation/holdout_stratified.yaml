@@ -1,0 +1,7 @@
+evaluation:
+  resampling: holdout
+  splitter:
+    type: stratified
+    train_ratio: 0.7
+    val_ratio: null
+    shuffle: true

@@ -1,0 +1,8 @@
+evaluation:
+  resampling: holdout
+  splitter:
+    type: within_group_stratified
+    group_key: operating_type_id
+    train_ratio: 0.7
+    val_ratio: null
+    shuffle: true

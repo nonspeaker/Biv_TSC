@@ -1,0 +1,5 @@
+default_fc_parameters: comprehensive
+n_estimators: 200
+pca_solver: auto
+verbose: 0
+chunksize: null

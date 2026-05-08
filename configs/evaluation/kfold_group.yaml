@@ -1,0 +1,8 @@
+evaluation:
+  resampling: kfold
+  splitter:
+    type: group
+    group_key: operating_type_id
+    n_splits: 5
+    val_ratio: null
+    shuffle: true

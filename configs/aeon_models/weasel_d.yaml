@@ -1,0 +1,7 @@
+min_window: 4
+norm_options: [false]
+word_lengths: [7, 8]
+use_first_differences: [true, false]
+feature_selection: chi2_top_k
+max_feature_count: 30000
+class_weight: null

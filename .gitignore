@@ -12,9 +12,15 @@ env/
 
 # Generated analysis artifacts
 outputs/
+experiments/runs/*
+experiments/tuning/*
+experiments/sweeps/*
+!experiments/runs/.gitkeep
+!experiments/tuning/.gitkeep
+!experiments/sweeps/.gitkeep
 
 # Raw datasets
-data/
+/data/
 
 # OS/editor noise
 .DS_Store

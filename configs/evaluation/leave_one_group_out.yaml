@@ -1,0 +1,6 @@
+evaluation:
+  resampling: leave_one_group_out
+  splitter:
+    type: group
+    group_key: operating_type_id
+    val_ratio: null

@@ -1,0 +1,4 @@
+n_trees: 100
+n_splitters: 5
+max_depth: null
+min_samples_split: 2

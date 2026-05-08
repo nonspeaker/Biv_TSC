@@ -1,0 +1,280 @@
+# 超参数寻优范围预留。
+study:
+  direction: maximize
+  metric: macro_f1
+  n_trials: 50
+
+sampler:
+  name: tpe
+  seed: 42
+
+search_space:
+  minirocket:
+    n_kernels:
+      type: int
+      low: 84
+      high: 5000
+      log: true
+  fcn:
+    model:
+      base_filters:
+        type: int
+        low: 32
+        high: 160
+        step: 16
+      dropout:
+        type: float
+        low: 0.0
+        high: 0.5
+    train:
+      batch_size:
+        type: categorical
+        choices: [32, 64, 128]
+      lr:
+        type: float
+        low: 0.0001
+        high: 0.003
+        log: true
+      weight_decay:
+        type: float
+        low: 0.000001
+        high: 0.001
+        log: true
+      label_smoothing:
+        type: float
+        low: 0.0
+        high: 0.1
+      optimizer:
+        type: categorical
+        choices: [adamw, adam, sgd]
+  esn:
+    model:
+      reservoir_size:
+        type: categorical
+        choices: [128, 256, 384, 512]
+      spectral_radius:
+        type: float
+        low: 0.5
+        high: 1.2
+      input_scale:
+        type: float
+        low: 0.1
+        high: 1.0
+      leak_rate:
+        type: float
+        low: 0.1
+        high: 1.0
+      sparsity:
+        type: float
+        low: 0.7
+        high: 0.98
+      dropout:
+        type: float
+        low: 0.0
+        high: 0.4
+    train:
+      batch_size:
+        type: categorical
+        choices: [32, 64, 128]
+      lr:
+        type: float
+        low: 0.0001
+        high: 0.003
+        log: true
+      weight_decay:
+        type: float
+        low: 0.000001
+        high: 0.001
+        log: true
+      optimizer:
+        type: categorical
+        choices: [adamw, adam]
+  inception:
+    model:
+      num_blocks:
+        type: int
+        low: 2
+        high: 5
+      out_channels:
+        type: int
+        low: 16
+        high: 64
+        step: 16
+      bottleneck_channels:
+        type: int
+        low: 16
+        high: 64
+        step: 16
+      kernel_sizes:
+        type: categorical
+        choices:
+          - [7, 15, 31]
+          - [9, 19, 39]
+          - [11, 23, 47]
+      dropout:
+        type: float
+        low: 0.0
+        high: 0.4
+    train:
+      batch_size:
+        type: categorical
+        choices: [32, 64, 128]
+      lr:
+        type: float
+        low: 0.0001
+        high: 0.003
+        log: true
+      weight_decay:
+        type: float
+        low: 0.000001
+        high: 0.001
+        log: true
+      label_smoothing:
+        type: float
+        low: 0.0
+        high: 0.1
+      optimizer:
+        type: categorical
+        choices: [adamw, adam, sgd]
+  patch_cnn:
+    model:
+      patch_size:
+        type: int
+        low: 8
+        high: 24
+        step: 2
+      patch_stride:
+        type: int
+        low: 2
+        high: 12
+        step: 2
+      d_model:
+        type: int
+        low: 64
+        high: 192
+        step: 16
+      num_blocks:
+        type: int
+        low: 2
+        high: 4
+      head_hidden:
+        type: int
+        low: 64
+        high: 256
+        step: 32
+      dropout:
+        type: float
+        low: 0.0
+        high: 0.5
+    train:
+      batch_size:
+        type: categorical
+        choices: [32, 64, 128]
+      lr:
+        type: float
+        low: 0.0001
+        high: 0.003
+        log: true
+      weight_decay:
+        type: float
+        low: 0.000001
+        high: 0.001
+        log: true
+      label_smoothing:
+        type: float
+        low: 0.0
+        high: 0.1
+      optimizer:
+        type: categorical
+        choices: [adamw, adam, sgd]
+  patch_transformer:
+    model:
+      patch_size:
+        type: int
+        low: 8
+        high: 24
+        step: 2
+      patch_stride:
+        type: int
+        low: 2
+        high: 12
+        step: 2
+      d_model:
+        type: int
+        low: 64
+        high: 256
+        step: 16
+      n_heads:
+        type: categorical
+        choices: [2, 4, 8]
+      n_layers:
+        type: int
+        low: 1
+        high: 4
+      dim_feedforward:
+        type: int
+        low: 128
+        high: 512
+        step: 64
+      dropout:
+        type: float
+        low: 0.0
+        high: 0.5
+    train:
+      batch_size:
+        type: categorical
+        choices: [32, 64, 128]
+      lr:
+        type: float
+        low: 0.0001
+        high: 0.003
+        log: true
+      weight_decay:
+        type: float
+        low: 0.000001
+        high: 0.001
+        log: true
+      label_smoothing:
+        type: float
+        low: 0.0
+        high: 0.1
+      optimizer:
+        type: categorical
+        choices: [adamw, adam, sgd]
+  shapelet_deep:
+    model:
+      shapelet_length:
+        type: int
+        low: 8
+        high: 24
+        step: 2
+      num_shapelets:
+        type: int
+        low: 16
+        high: 128
+        step: 16
+      dropout:
+        type: float
+        low: 0.0
+        high: 0.5
+    train:
+      batch_size:
+        type: categorical
+        choices: [32, 64, 128]
+      lr:
+        type: float
+        low: 0.0001
+        high: 0.003
+        log: true
+      weight_decay:
+        type: float
+        low: 0.000001
+        high: 0.001
+        log: true
+      label_smoothing:
+        type: float
+        low: 0.0
+        high: 0.1
+      optimizer:
+        type: categorical
+        choices: [adamw, adam, sgd]

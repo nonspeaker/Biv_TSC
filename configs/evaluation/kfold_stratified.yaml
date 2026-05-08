@@ -1,0 +1,7 @@
+evaluation:
+  resampling: kfold
+  splitter:
+    type: stratified
+    n_splits: 5
+    val_ratio: null
+    shuffle: true

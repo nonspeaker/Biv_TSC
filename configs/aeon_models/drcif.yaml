@@ -1,0 +1,8 @@
+n_estimators: 200
+n_intervals: [4, sqrt-div]
+min_interval_length: 3
+max_interval_length: 0.5
+att_subsample_size: 10
+time_limit_in_minutes: null
+contract_max_n_estimators: 500
+use_pycatch22: false

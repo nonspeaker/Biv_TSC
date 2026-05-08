@@ -1,0 +1,38 @@
+# 全局默认配置。这里只放跨 backend 共用、且当前入口实际使用的默认值。
+# backend/model 是实验选择，必须通过 CLI 显式传入：
+#   --backend aeon|torch --model <tag|all>
+runtime:
+  seed: 42
+  n_jobs: -1
+
+data:
+  # 当前仓库主流程使用 NPZ。
+  path: data/all_operating/100ppc/noise_20pct.npz
+  data_dir: data
+  pattern: "**/*.npz"
+  target: class4_label_id
+  channel_mode: bivariate  # bivariate | vo | il
+
+evaluation:
+  # 默认一次 7:3 分层 holdout。其他方案放在 configs/evaluation/*.yaml。
+  resampling: holdout       # holdout | kfold | leave_one_group_out
+  splitter:
+    type: stratified        # random | stratified | group | within_group_stratified
+    train_ratio: 0.7
+    val_ratio: null         # null 表示只划分 train/test；例如 0.2 表示 train/val/test
+    shuffle: true
+
+preprocess:
+  # 预处理分两阶段：先滤波，再标准化。
+  filter_pipeline: none
+  normalize: znorm
+
+augment:
+  pipeline: none
+  copies: 1
+  jitter_sigma: 0.01
+  scaling_sigma: 0.1
+
+io:
+  output_root: experiments/runs
+  save_csv: none

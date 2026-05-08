@@ -1,0 +1,3 @@
+n_estimators: 200
+n_intervals: 50
+min_interval_length: 3

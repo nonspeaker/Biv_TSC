@@ -1,0 +1,14 @@
+shapelet_length: 11
+num_shapelets: 32
+dropout: 0.2
+train:
+  optimizer: adamw
+  lr: 0.001
+  batch_size: 32
+  epochs: 100
+  weight_decay: 0.0001
+  label_smoothing: 0.0
+  momentum: 0.9
+  betas:
+  - 0.9
+  - 0.999

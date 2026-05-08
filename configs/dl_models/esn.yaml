@@ -1,0 +1,18 @@
+reservoir_size: 256
+spectral_radius: 0.9
+input_scale: 0.5
+leak_rate: 0.3
+sparsity: 0.9
+reservoir_bias: 0.0
+dropout: 0.1
+train:
+  optimizer: adamw
+  lr: 0.001
+  batch_size: 64
+  epochs: 80
+  weight_decay: 0.0001
+  label_smoothing: 0.0
+  momentum: 0.9
+  betas:
+  - 0.9
+  - 0.999
